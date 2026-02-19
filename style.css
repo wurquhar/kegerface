@@ -1,32 +1,52 @@
 body {
-  background-color: rgba(93, 131, 91, 0.482)
+  background-color: rgba(93, 131, 91, 0.482);
+  margin: 0;
+  padding: 0;
 }
 #wrap {
-	width: 1325px;
+	max-width: 1325px;
+	width: 100%;
+	margin: 0 auto;
+	padding: 0 10px;
+	box-sizing: border-box;
+	position: relative;
 }
 #header {
-	width: 1014px;
-	height: 100px;
+	width: 100%;
+	max-width: 1014px;
+	min-height: 100px;
 	border-bottom: 2px white solid;
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	align-items: center;
+	margin: 0 auto;
+	padding: 10px;
+	box-sizing: border-box;
 }
 #headerboxb {
-	width:342px;
+	flex: 1;
+	min-width: 200px;
 	text-align:center;
-	float: left;
 }
 #headerboxa {
-	padding-left: 30px;
-	width: 141px;
-	float: left;
-	font: 1.3em Optima;
+	padding: 0 15px;
+	min-width: 100px;
+	font: clamp(1em, 2vw, 1.3em) Optima;
 	color: white;
 	font-weight: bold;
 	text-align: center;
 }
+#headerboxa img {
+	max-width: 100%;
+	height: auto;
+	max-height: 100px;
+}
 h1 {
     color: white;
     font-family: Optima;
-	font-size: 2.5em;
+	font-size: clamp(1.5em, 4vw, 2.5em);
+	margin: 0.5em 0;
 }
 span {
     position: absolute;
@@ -40,13 +60,15 @@ span {
 	opacity: .8;
 }
 #TitleBarBack {
-	width: 1012px;
+	width: 100%;
+	max-width: 1012px;
 	height: 30px;
 	position: relative;
 	z-index: 1;
 	opacity: .4;
 	text-align: center;
 	vertical-align: middle;
+	margin: 0 auto;
 }
 #TitleBarBeerPic {
 	width: 140px;
@@ -55,6 +77,8 @@ span {
 	z-index: 2;
 	top: -30px;
 	float: left;
+	padding: 0 20px;
+	box-sizing: border-box;
 }
 #TitleBarBeerName {
 	height: 25px;
@@ -66,11 +90,12 @@ span {
 	z-index: 2;
 	top: -30px;
 	float: left;
-	font: 1em Optima;
+	font: clamp(0.8em, 1.5vw, 1em) Optima;
 	color: white;
 	text-align: center;
 	font-weight: bold;
 	font-style:italic;
+	box-sizing: border-box;
 }
 #TitleBarInfo {
 	height: 25px;
@@ -82,11 +107,12 @@ span {
 	z-index: 2;
 	top: -30px;
 	float: left;
-	font: 1em Optima;
+	font: clamp(0.8em, 1.5vw, 1em) Optima;
 	color: white;
 	text-align: center;
 	font-weight: bold;
 	font-style:italic;
+	box-sizing: border-box;
 }
 #TitleBarKeg {
 	height: 25px;
@@ -96,108 +122,128 @@ span {
 	z-index: 2;
 	top: -30px;
 	float: left;
-	font: 1em Optima;
+	font: clamp(0.8em, 1.5vw, 1em) Optima;
 	color: white;
 	text-align: center;
 	font-weight: bold;
 	font-style:italic;
+	box-sizing: border-box;
 }
 #BeerPic {
 	padding-left: 20px;
 	padding-right: 20px;
 	float: left;
 	margin-top: 10px;
-	margin-left: auto;
-	margin-right: auto;
 	margin-bottom: 10px;
+	width: 140px;
+	box-sizing: border-box;
+}
+#BeerPic img {
+	max-width: 100%;
+	height: auto;
+	max-height: 150px;
 }
 #BeerName {
-	height: 180px;
+	min-height: 180px;
 	width: 580px;
 	padding-left: 10px;
 	border-left: 0px white dashed;
 	float:left;
+	box-sizing: border-box;
 }
 #BeerNameL {
-        height: 180px;
+        min-height: 180px;
         width: 580px;
         padding-left: 10px;
         border-left: 0px white dashed;
         float:left;
+        box-sizing: border-box;
 }
 #BeerName h1 {
 	color: white;
-	font: 1.5em Optima;
+	font: clamp(1em, 2.5vw, 1.5em) Optima;
 	font-weight: bold;
 	word-wrap: break-word;
-	-webkit-margin-before: 10px;
-	-webkit-margin-after: .5em;
+	margin-top: 10px;
+	margin-bottom: .5em;
 }
 #BeerNameL h1 {
         color: white;
-        font: 1.5em Optima;
+        font: clamp(1em, 2.5vw, 1.5em) Optima;
         font-weight: bold;
         word-wrap: break-word;
-        -webkit-margin-before: 10px;
-        -webkit-margin-after: .8em;
+        margin-top: 10px;
+        margin-bottom: .8em;
 }
 #BeerNameL h2 {
-        font: 1em Optima;
+        font: clamp(0.7em, 1.5vw, 1em) Optima;
         color: white;
 }
 #BeerName h2 {
-	font: 1em Optima;
+	font: clamp(0.7em, 1.5vw, 1em) Optima;
 	color: white;
 }
 #BeerInfo {
-	height:170px;
+	min-height:170px;
 	width: 140px;
 	float:left;
 	padding-top:45px;
 	border-left: 0px white dashed;
 	border-right: 0px white dashed;
 	text-align: center;
-	font: 1.8em Optima;
-	color: white	;
+	font: clamp(1.2em, 2.5vw, 1.8em) Optima;
+	color: white;
+	box-sizing: border-box;
 }
 #BeerInfo h2 {
 	text-align: center;
-	font: .5em Optima;
+	font: clamp(0.4em, 1vw, 0.5em) Optima;
 	color: white;
-	-webkit-margin-before: 5px;
-	-webkit-margin-after: 0px;
+	margin-top: 5px;
+	margin-bottom: 0px;
 }
 #BeerStatus {
-	height: 160px;
+	min-height: 160px;
 	width: 100px;
 	float:left;
 	padding-left: 30px;
 	padding-top: 20px;
 	opacity: .8;
+	box-sizing: border-box;
+}
+#BeerStatus img {
+	max-width: 100%;
+	height: auto;
 }
 #content-row1a {
-	font: 1.5em Optima;
+	font: clamp(1em, 2.5vw, 1.5em) Optima;
 	width: 1012px;
 	height: 180px;
 	position: relative;
-	top: -30;
+	top: -30px;
+	margin: 0 auto;
+	clear: both;
 }
 #content-rowe {
-	font: 1.5em Optima;
+	font: clamp(1em, 2.5vw, 1.5em) Optima;
 	width: 1012px;
 	height: 180px;
+	margin: 0 auto;
+	clear: both;
 }
 #content-row2 {
 	position: relative;
 	width: 1012px;
 	height: 180px;
+	margin: 0 auto;
+	clear: both;
 }
 #content-row2a {
 	position: absolute;
 	width: 1012px;
 	height: 180px;
 	z-index: 2;
-	font: 1.5em Optima;
+	font: clamp(1em, 2.5vw, 1.5em) Optima;
 }
 #content-row2g {
 	position: absolute;
@@ -211,57 +257,127 @@ span {
 	color: #aeef33;
         -webkit-margin-before: 4px;
 }
-#links1 {
-	width: 100%;
-	height: 180px;
-	z-index: 5;
-	position: absolute;
-    display: block;
-    top: 157;
-    left: 0;
+/* Responsive adjustments for mobile */
+@media screen and (max-width: 1024px) {
+	#wrap {
+		max-width: 100%;
+		padding: 0 5px;
+	}
+	#TitleBarBack,
+	#content-row1a,
+	#content-rowe,
+	#content-row2,
+	#content-row2a,
+	#content-row2g {
+		width: 100%;
+		max-width: 1012px;
+	}
+	#TitleBarBeerPic {
+		width: 12%;
+		min-width: 60px;
+		padding: 0 10px;
+	}
+	#TitleBarBeerName {
+		width: 48%;
+		min-width: 150px;
+	}
+	#TitleBarInfo {
+		width: 18%;
+		min-width: 60px;
+	}
+	#TitleBarKeg {
+		width: 18%;
+		min-width: 60px;
+	}
+	#BeerPic {
+		width: 12%;
+		min-width: 60px;
+		padding: 0 10px;
+	}
+	#BeerName,
+	#BeerNameL {
+		width: 48%;
+		min-width: 150px;
+	}
+	#BeerInfo {
+		width: 18%;
+		min-width: 60px;
+	}
+	#BeerStatus {
+		width: 18%;
+		min-width: 60px;
+		padding-left: 10px;
+	}
 }
-#links2 {
-	width: 100%;
-	height: 180px;
-	z-index: 5;
-	position: absolute;
-    display: block;
-    top: 337;
-    left: 0;
+
+@media screen and (max-width: 768px) {
+	#header {
+		flex-direction: column;
+		text-align: center;
+	}
+	#headerboxa {
+		width: 100%;
+		padding: 5px;
+	}
+	#headerboxa img {
+		max-height: 60px;
+	}
+	#TitleBarBeerPic,
+	#TitleBarBeerName,
+	#TitleBarInfo,
+	#TitleBarKeg {
+		font-size: 0.7em;
+		padding: 2px;
+		width: 100%;
+		float: none;
+		position: static;
+		top: 0;
+	}
+	#TitleBarBack {
+		height: auto;
+	}
+	#BeerPic,
+	#BeerName,
+	#BeerNameL,
+	#BeerInfo,
+	#BeerStatus {
+		width: 100%;
+		float: none;
+		text-align: center;
+		padding: 5px;
+	}
+	#BeerPic {
+		text-align: center;
+		margin: 0 auto;
+	}
+	#BeerPic img {
+		max-height: 120px;
+	}
+	#content-row1a,
+	#content-rowe,
+	#content-row2,
+	#content-row2a {
+		height: auto;
+		min-height: auto;
+		top: 0;
+	}
+	#BeerInfo {
+		padding-top: 10px;
+	}
 }
-#links3 {
-	width: 100%;
-	height: 180px;
-	z-index: 5;
-	position: absolute;
-    display: block;
-    top: 517;
-    left: 0;
-}
-#links4 {
-	width: 100%;
-	height: 180px;
-	z-index: 5;
-	position: absolute;
-    display: block;
-    top: 697;
-    left: 0;
-}
-#links5 {
-	width: 100%;
-	height: 180px;
-	z-index: 5;
-	position: absolute;
-    display: block;
-    top: 877;
-    left: 0;
-}
+
+/* Link overlays - will be positioned dynamically via PHP */
+#links1,
+#links2,
+#links3,
+#links4,
+#links5,
 #links6 {
-	width: 100%;
+	width: 1012px;
 	height: 180px;
 	z-index: 5;
 	position: absolute;
-    display: block;
-    top: 1057;
-    left: 0;
+	display: block;
+	left: 50%;
+	transform: translateX(-50%);
 }

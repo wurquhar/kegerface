@@ -9,22 +9,25 @@
 			$beername = array();
 			$style = array();
 			$whobrew = array();					
-			$whobrew = array();					
 			$abv = array();					
 			$hops = array();
 			$srm = array();
 			$status = array();
 			$beernamel = array();
+			$tapLinks = array();
 
 			
-			// set URL/Paths for csv and recipe pages
-			$beersurl = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQT-5iyhLm7o6I1AvjYxCqhf9AQV4tqhOlGQx8geyuzOms08Rzf2-g1uIYWoS1J0TVp3DGcZ3-F_5Gs/pub?gid=524162896&single=true&output=csv";
-			$tap1fB = "";
-			$tap2fB = "";
-			$tap3fB = "";
-			$tap4fB = "";
-			$tap5fB = "";
-			$tap6fB = "";
+			// set URL/Paths for csv and recipe pages - configurable via environment variable
+			// Check multiple sources for environment variable (Docker, Apache, etc.)
+			$beersurl = getenv('BEERS_CSV_URL') ?: 
+			            (isset($_ENV['BEERS_CSV_URL']) ? $_ENV['BEERS_CSV_URL'] : 
+			            (isset($_SERVER['BEERS_CSV_URL']) ? $_SERVER['BEERS_CSV_URL'] : 
+			            "https://docs.google.com/spreadsheets/d/e/2PACX-1vQT-5iyhLm7o6I1AvjYxCqhf9AQV4tqhOlGQx8geyuzOms08Rzf2-g1uIYWoS1J0TVp3DGcZ3-F_5Gs/pub?gid=524162896&single=true&output=csv"));
+			
+			// Initialize tap links array (for recipe links if needed)
+			for ($i = 1; $i <= 6; $i++) {
+				$tapLinks[$i] = "";
+			}
 			
 			// writes csv info into arrays
 			$handle = fopen($beersurl, "r");
@@ -39,6 +42,21 @@
 					$beernamel[$data[0]] = $data[8];
 				}
 			fclose($handle);
+			
+			// Function to check if a tap should be displayed (not a placeholder)
+			function isTapActive($beerNum, $beername) {
+				return isset($beername[$beerNum]) && 
+				       $beername[$beerNum] !== "BeerName" && 
+				       trim($beername[$beerNum]) !== "";
+			}
+			
+			// Determine which taps are active
+			$activeTaps = array();
+			for ($i = 1; $i <= 6; $i++) {
+				if (isTapActive("Beer" . $i, $beername)) {
+					$activeTaps[] = $i;
+				}
+			}
 		?>
 	</head>
 	<div id="wrap">
@@ -78,85 +96,50 @@
 		Faucet
 		</div>
 		
-		<!-- Tap 1 -->
-		<div id="content-row1a">
+		<?php
+			// Dynamically render active taps
+			$tapPosition = 0;
+			foreach ($activeTaps as $tapNum) {
+				$beerKey = "Beer" . $tapNum;
+				$tapPosition++;
+				
+				// Alternate row styles for visual variety
+				$rowClass = ($tapPosition == 1) ? "content-row1a" : (($tapPosition % 2 == 0) ? "content-row2" : "content-rowe");
+				$rowInnerClass = ($tapPosition == 1) ? "" : (($tapPosition % 2 == 0) ? "content-row2a" : "");
+				
+				if ($rowClass == "content-row2") {
+					echo "<!-- Tap " . $tapNum . " -->\n";
+					echo "<div id=\"content-row2\">\n";
+					echo "	<div id=\"content-row2g\"></div>\n";
+					echo "	<div id=\"content-row2a\">\n";
+				} else {
+					echo "<!-- Tap " . $tapNum . " -->\n";
+					echo "<div id=\"" . $rowClass . "\">\n";
+				}
+		?>
 			<div id="BeerPic">
-				<img src="/images/SRM <?php echo $srm['Beer1']; ?>.png" height="150">
+				<img src="/images/SRM <?php echo htmlspecialchars($srm[$beerKey]); ?>.png" alt="SRM <?php echo htmlspecialchars($srm[$beerKey]); ?>" style="max-height: 150px; height: auto;">
 			</div>	
-			<div id="<?php echo $beernamel['Beer1']; ?>">
-				<?php echo "<h1>", $beername['Beer1'], "</h1>";
-					echo "<h2>", $style['Beer1'],"<br />", $whobrew['Beer1'], "</h2>"; ?>
+			<div id="<?php echo htmlspecialchars($beernamel[$beerKey]); ?>">
+				<?php echo "<h1>", htmlspecialchars($beername[$beerKey]), "</h1>";
+					echo "<h2>", htmlspecialchars($style[$beerKey]), "<br />", htmlspecialchars($whobrew[$beerKey]), "</h2>"; ?>
 			</div>
 			<div id="BeerInfo">
-				<?php echo $abv['Beer1']; ?>
+				<?php echo htmlspecialchars($abv[$beerKey]); ?>
 				<br /><h2>ABV</h2>
 			</div>
 			<div id="BeerStatus">
-				<img src="/images/kegs/<?php echo $status['Beer1']; ?>.png" width="80">
+				<img src="/images/kegs/<?php echo htmlspecialchars($status[$beerKey]); ?>.png" alt="Keg Status" style="max-width: 80px; width: auto;">
 			</div>
-		</div>
-		
-		<!-- Tap 2 -->
-		<div id="content-row2">
-			<div id="content-row2g">
-			</div>		
-			<div id="content-row2a">
-			<div id="BeerPic">
-				<img src="/images/SRM <?php echo $srm['Beer2']; ?>.png" height="150">
-			</div>	
-			<div id="<?php echo $beernamel['Beer2']; ?>">
-				<?php echo "<h1>", $beername['Beer2'], "</h1>";
-					echo "<h2>", $style['Beer2'], "<br />", $whobrew['Beer2'], "</h2>"; ?>
-			</div>
-			<div id="BeerInfo">
-				<?php echo $abv['Beer2']; ?>
-				<br /><h2>ABV</h2>
-			</div>
-				<div id="BeerStatus">
-					<img src="/images/kegs/<?php echo $status['Beer2']; ?>.png" width="80">
-				</div>
-			</div>
-		</div>
-		
-		<!-- Tap 3 -->		
-		<div id="content-rowe">
-			<div id="BeerPic">
-				<img src="/images/SRM <?php echo $srm['Beer3']; ?>.png" height="150">
-			</div>	
-			<div id="<?php echo $beernamel['Beer3']; ?>">
-				<?php echo "<h1>", $beername['Beer3'], "</h1>";
-					echo "<h2>", $style['Beer3'], "<br />", $whobrew['Beer3'], "</h2>"; ?>
-			</div>
-			<div id="BeerInfo">
-				<?php echo $abv['Beer3']; ?>
-				<br /><h2>ABV</h2>
-			</div>
-			<div id="BeerStatus">
-				<img src="/images/kegs/<?php echo $status['Beer3']; ?>.png" width="80">
-			</div>
-		</div>
-
-		<!-- Tap 4 -->
-		 <!--<div id="content-row2">
-			<div id="content-row2g">
-			</div>		
-			<div id="content-row2a">
-				<div id="BeerPic">
-				<img src="/images/SRM <?php echo $srm['Beer4']; ?>.png" height="150">
-			</div>	
-			<div id="<?php echo $beernamel['Beer4']; ?>">
-				<?php echo "<h1>", $beername['Beer4'], "</h1>";
-					echo "<h2>", $style['Beer4'], "<br />", $whobrew['Beer4'], "</h2>"; ?>
-			</div>
-				<div id="BeerInfo">
-				<?php echo $abv['Beer4']; ?>
-				<br /><h2>ABV</h2>
-			</div>
-				<div id="BeerStatus">
-					<img src="/images/kegs/<?php echo $status['Beer4']; ?>.png" width="80">
-				</div>
-			</div>
-		</div> -->
+		<?php
+				if ($rowClass == "content-row2") {
+					echo "	</div>\n";
+					echo "</div>\n";
+				} else {
+					echo "</div>\n";
+				}
+			}
+		?>
 
 		</div>
 		
@@ -164,11 +147,21 @@
 		<span></span>
 		
 		<!-- overlay divs for links to recipes -->
-		<a target="_blank" href="<?php echo $tap1fB; ?>"><div id="links1"></div></a>
-		<a target="_blank" href="<?php echo $tap2fB; ?>"><div id="links2"></div></a>
-		<a target="_blank" href="<?php echo $tap3fB; ?>"><div id="links3"></div></a>
-		<a target="_blank" href="<?php echo $tap4fB; ?>"><div id="links4"></div></a>
-		<a target="_blank" href="<?php echo $tap5fB; ?>"><div id="links5"></div></a>
-		<a target="_blank" href="<?php echo $tap6fB; ?>"><div id="links6"></div></a>
+		<?php
+			// Only create link overlays for active taps
+			$linkTop = 157; // Starting position for first tap
+			foreach ($activeTaps as $tapNum) {
+				$linkId = "links" . $tapNum;
+				$linkUrl = $tapLinks[$tapNum];
+				if ($linkUrl) {
+					echo "<a target=\"_blank\" href=\"" . htmlspecialchars($linkUrl) . "\">";
+				}
+				echo "<div id=\"" . $linkId . "\" style=\"top: " . $linkTop . "px;\"></div>";
+				if ($linkUrl) {
+					echo "</a>";
+				}
+				$linkTop += 180; // Each tap row is 180px tall
+			}
+		?>
 	</body>
 </html>
