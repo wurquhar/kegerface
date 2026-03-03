@@ -322,19 +322,36 @@ span {
 	#headerboxa img {
 		max-height: 60px;
 	}
+	/* Hide desktop column headers on mobile */
+	#TitleBarBack,
 	#TitleBarBeerPic,
 	#TitleBarBeerName,
 	#TitleBarInfo,
 	#TitleBarKeg {
-		font-size: 0.7em;
-		padding: 2px;
-		width: 100%;
-		float: none;
-		position: static;
-		top: 0;
+		display: none;
 	}
-	#TitleBarBack {
+	/* Each tap row becomes a card: thin border, transparent so background shows through */
+	#content-row1a,
+	#content-rowe,
+	#content-row2 {
+		position: static;
+		width: 100%;
 		height: auto;
+		min-height: 0;
+		margin: 0 auto 1rem;
+		clear: both;
+		border: 1px solid rgba(160, 160, 160, 0.6);
+		background: transparent;
+		border-radius: 6px;
+		padding: 0.75rem;
+		box-sizing: border-box;
+	}
+	#content-row2a,
+	#content-row2g {
+		position: static;
+		width: 100%;
+		height: auto;
+		min-height: 0;
 	}
 	#BeerPic,
 	#BeerName,
@@ -344,7 +361,8 @@ span {
 		width: 100%;
 		float: none;
 		text-align: center;
-		padding: 5px;
+		padding: 0.5rem 0;
+		box-sizing: border-box;
 	}
 	#BeerPic {
 		text-align: center;
@@ -352,17 +370,19 @@ span {
 	}
 	#BeerPic img {
 		max-height: 120px;
-	}
-	#content-row1a,
-	#content-rowe,
-	#content-row2,
-	#content-row2a {
 		height: auto;
-		min-height: auto;
-		top: 0;
 	}
 	#BeerInfo {
-		padding-top: 10px;
+		padding-top: 0.25rem;
+	}
+	/* Hide link overlays on mobile so they don't block touch */
+	#links1,
+	#links2,
+	#links3,
+	#links4,
+	#links5,
+	#links6 {
+		display: none;
 	}
 }
 
