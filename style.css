@@ -364,16 +364,37 @@ span {
 		padding: 0.5rem 0;
 		box-sizing: border-box;
 	}
+	/* Larger, readable type within the card */
+	#BeerName h1,
+	#BeerNameL h1 {
+		font-size: 1.5rem;
+		line-height: 1.2;
+		margin: 0.25rem 0 0.5rem;
+	}
+	#BeerName h2,
+	#BeerNameL h2 {
+		font-size: 1.05rem;
+		line-height: 1.35;
+		margin: 0.25rem 0;
+	}
+	#BeerInfo {
+		padding-top: 0.5rem;
+		font-size: 1.5rem;
+	}
+	#BeerInfo h2 {
+		font-size: 0.8rem;
+		margin-top: 0.25rem;
+	}
 	#BeerPic {
 		text-align: center;
 		margin: 0 auto;
 	}
 	#BeerPic img {
-		max-height: 120px;
+		max-height: 140px;
 		height: auto;
 	}
-	#BeerInfo {
-		padding-top: 0.25rem;
+	#BeerStatus img {
+		max-width: 64px;
 	}
 	/* Hide link overlays on mobile so they don't block touch */
 	#links1,
